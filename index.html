@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Thiệp 20/10 💖 Gửi tặng Em 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: linear-gradient(135deg,#fffafa,#ffe6ef);
+  font-family: "Mali", cursive;
+  -webkit-tap-highlight-color: transparent;
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-top: env(safe-area-inset-top);
+}
+
+/* 🌸 Màn mở đầu */
+.flower-scene {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  background: #fffafa;
+  z-index: 1000; transition: opacity 1s ease;
+}
+.flower-scene video {
+  position: absolute;
+  width: 100%; height: auto;
+  max-height: 100vh; max-width: 100vw;
+  object-fit: contain; object-position: center;
+  background-color: #fffafa;
+  transform: scale(0.95); /* ✅ fix Safari: nhỏ lại 5% */
+  z-index: 0;
+}
+
+/* 💌 Thiệp nhỏ */
+.small-card {
+  position: relative; margin-top: 60vh;
+  width: 120px; height: 80px;
+  background: #ffe4ec;
+  border: 2px solid #f8bbd0; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  color: #c2185b; cursor: pointer; font-weight: 600;
+  perspective: 800px; z-index: 2;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
+.card-inner { width:100%; height:100%; transform-style: preserve-3d; transition: transform 1s ease; }
+.small-card.opened .card-inner { transform: rotateY(180deg); }
+.card-front,.card-back {
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  border-radius:12px; backface-visibility:hidden;
+}
+.card-front { background:#ffe4ec; }
+.card-back { background:#f8bbd0; transform:rotateY(180deg); font-size:1rem; }
+.hint-text {
+  margin-top:14px; padding:6px 14px;
+  background:rgba(255,255,255,0.75); border-radius:20px;
+  color:#c2185b; font-weight:600;
+  animation: fadeHint 1.5s ease-in-out infinite;
+}
+@keyframes fadeHint{0%,100%{opacity:.6}50%{opacity:1}}
+
+/* 💖 Hoa rơi */
+.heart {
+  position:absolute; top:-10px;
+  color:#e91e63; font-size:18px;
+  animation:fall 5s linear forwards; opacity:.85; pointer-events:none;
+}
+@keyframes fall{0%{transform:translateY(0)rotate(0)}100%{transform:translateY(100vh)rotate(360deg);opacity:0}}
+
+/* 🌺 Thiệp chính */
+.center-message {
+  display:none; position:absolute;
+  top:50%; left:50%; transform:translate(-50%,-50%) scale(0.95);
+  max-width:85vw;
+  background:linear-gradient(135deg,#ffeef8,#fff6fa,#ffffff);
+  padding:28px; border-radius:24px; text-align:center;
+  color:#c2185b; box-shadow:0 20px 60px rgba(216,27,96,0.3);
+  backdrop-filter:blur(10px);
+  opacity:0; transition:all 1s ease; z-index:5;
+}
+.center-message.show { opacity:1; }
+.center-message strong {
+  display:block; font-size:clamp(1.5rem,5vw,2rem);
+  background:linear-gradient(45deg,#d81b60,#f06292,#d81b60);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-size:200% auto; animation:gradient 3s ease infinite;
+}
+@keyframes gradient{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.replay-btn {
+  margin-top:20px; padding:10px 20px;
+  border:none; border-radius:20px; background:#f48fb1; color:white;
+  cursor:pointer; transition:background .3s;
+}
+.replay-btn:hover{background:#ec407a}
+
+/* 🎁 Gallery */
+.overlay {
+  display:none; position:fixed; inset:0;
+  background:rgba(0,0,0,.55); backdrop-filter:blur(3px); z-index:900;
+}
+.gallery {
+  display:none; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%);
+  width:min(92vw,820px); max-height:90vh;
+  background:linear-gradient(135deg,#fff,#fff5f8);
+  border-radius:22px; padding:16px;
+  box-shadow:0 25px 80px rgba(216,27,96,.4);
+  border:3px solid rgba(255,255,255,.9); z-index:1000;
+}
+.gal-head { display:flex; justify-content:space-between; align-items:center; }
+.gal-title { color:#c2185b; font-weight:700; }
+.gal-close { background:none; border:none; font-size:1.4rem; color:#ad1457; cursor:pointer; }
+.gal-body { position:relative; display:flex; align-items:center; justify-content:center; overflow:hidden; border-radius:12px; }
+#galImg { max-width:100%; max-height:62vh; border-radius:12px; transition:opacity .35s ease; object-fit:contain; }
+.gal-caption { margin-top:12px; color:#c2185b; text-align:center; min-height:2.6em; }
+.nav-btn {
+  position:absolute; top:50%; transform:translateY(-50%);
+  width:44px; height:44px;
+  background:rgba(255,240,245,.9); border:2px solid #f8bbd0; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  color:#ad1457; cursor:pointer;
+}
+#prevBtn{left:8px} #nextBtn{right:8px}
+
+/* 💌 Quà rơi */
+.falling-letter {
+  position:absolute; top:-100px; width:50px;
+  animation:fall 8s linear; z-index:2; cursor:pointer;
+  transition:transform .25s ease;
+}
+.falling-letter:hover{transform:scale(1.18);filter:drop-shadow(0 0 10px rgba(216,27,96,.5))}
+
+/* ⚠️ Cảnh báo xoay */
+#rotateNotice {
+  display:none; position:fixed; inset:0;
+  background:rgba(255,240,245,0.95);
+  z-index:3000; color:#c2185b;
+  text-align:center; font-weight:700; font-size:1.2rem;
+  padding-top:40vh;
+}
+@media screen and (orientation:portrait){
+  #rotateNotice{display:block}
+  body>*:not(#rotateNotice){display:none!important}
+}
+</style>
+</head>
+<body>
+<div id="rotateNotice">🔄 Hãy xoay ngang màn hình để xem thiệp rõ hơn 💕</div>
+
+<div class="flower-scene" id="flowerScene">
+  <video id="flowerVideo" src="./assets/tt1.mp4" autoplay muted playsinline></video>
+  <div class="small-card" id="smallCard">
+    <div class="card-inner">
+      <div class="card-front">💌</div>
+      <div class="card-back">Mở thiệp</div>
+    </div>
+  </div>
+  <div class="hint-text">👉 Click vào thiệp để mở 💕</div>
+</div>
+
+<div class="center-message" id="mainCard">
+  <strong>Thiệp 20/10 💖 Gửi tặng Em 💕</strong>
+  <span id="centerText">Ngày Phụ nữ Việt Nam 🌸<br>Chưa phải là phụ nữ nhưng vẫn chúc em luôn xinh đẹp, mạnh mẽ và hạnh phúc mỗi ngày!!!</span><br>
+  <button class="replay-btn" id="replayBtn">🔁 Xem lại từ đầu</button>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<div class="gallery" id="gallery">
+  <div class="gal-head">
+    <div class="gal-title">Album 20/10</div>
+    <button class="gal-close" id="closeGal">✕</button>
+  </div>
+  <div class="gal-body">
+    <button class="nav-btn" id="prevBtn">‹</button>
+    <img id="galImg" src="" alt="Quà 20/10">
+    <button class="nav-btn" id="nextBtn">›</button>
+  </div>
+  <div class="gal-caption" id="galCaption">—</div>
+</div>
+
+<audio id="player" src="./assets/a.mp3"></audio>
+<audio id="sfx" src="./assets/pop.mp3"></audio>
+
+<script>
+const galleryData=[
+{src:"./assets/a1.jpg",text:"Những bông hoa hồng phấn thay lời muốn nói: Em thật dịu dàng và đáng yêu! 🌷"},
+{src:"./assets/a6.jpg",text:"Khoảnh khắc đời thường cũng hóa đẹp khi có nụ cười của em 💖"},
+{src:"./assets/a2.jpg",text:"Mong mỗi ngày em đều là một đoá hoa nở rộ – hãy cứ rực rỡ như thế nhé! ✨"},
+{src:"./assets/a7.jpg",text:"Dìu dịu là gió, an yên là bạn – mong bình yên theo em thật lâu 🌿"},
+{src:"./assets/a3.jpg",text:"Hãy luôn mạnh mẽ, tử tế và truyền cảm hứng cho mọi người em nhé 🌸"},
+{src:"./assets/a8.jpg",text:"Ngày nào cũng tươi đẹp – khi em mỉm cười, cả bầu trời cũng ngọt ngào hơn ☀️"},
+{src:"./assets/a4.jpg",text:"Chúc 20/10 của em ngập tràn yêu thương, có hoa và những điều ngọt ngào 💗"},
+{src:"./assets/a9.jpg",text:"Đi qua bao khó khăn, áp lực, vẫn mong em luôn vững vàng và hạnh phúc 🎀"},
+{src:"./assets/a5.jpg",text:"EM là món quà tuyệt vời nhất mà cuộc sống mang lại – luôn luôn là thế 🎁"},
+{src:"./assets/a10.jpg",text:"Mong bình an và may mắn luôn ở bên, trên mọi nẻo đường em đi 🍀"},
+{src:"./assets/a11.jpg",text:"Xin dành tặng em thật nhiều yêu thương – hôm nay và mãi về sau 💞"},
+{src:"./assets/a12.jpg",text:"Chúc em luôn rạng rỡ, như bông hoa nở đúng mùa – đẹp nhẹ nhàng mà bền lâu 🌷"}
+];
+const overlay=document.getElementById("overlay"),
+galleryEl=document.getElementById("gallery"),
+galImg=document.getElementById("galImg"),
+galCap=document.getElementById("galCaption"),
+prevBtn=document.getElementById("prevBtn"),
+nextBtn=document.getElementById("nextBtn"),
+closeGal=document.getElementById("closeGal"),
+sfx=document.getElementById("sfx");
+let galIndex=0;
+
+function openGallery(i=0){galIndex=i;renderGallery();overlay.style.display="block";galleryEl.style.display="block";try{sfx.play()}catch{}}
+function closeGallery(){overlay.style.display="none";galleryEl.style.display="none";}
+function renderGallery(){
+ const{src,text}=galleryData[galIndex];
+ galImg.style.opacity="0";
+ setTimeout(()=>{galImg.src=src;galImg.onload=()=>galImg.style.opacity="1";galCap.textContent=text;},150);
+}
+function nextImg(){galIndex=(galIndex+1)%galleryData.length;renderGallery();}
+function prevImg(){galIndex=(galIndex-1+galleryData.length)%galleryData.length;renderGallery();}
+nextBtn.onclick=nextImg; prevBtn.onclick=prevImg; closeGal.onclick=closeGallery; overlay.onclick=closeGallery;
+
+/* 💖 Hoa rơi */
+function createHeart(){const h=document.createElement("div");h.className="heart";h.textContent=Math.random()<.5?"💖":"🌸";h.style.left=Math.random()*100+"vw";h.style.fontSize=Math.random()*10+15+"px";document.body.appendChild(h);setTimeout(()=>h.remove(),5000);}
+setInterval(createHeart,550);
+
+/* 🌸 Mở thiệp */
+const flowerScene=document.getElementById("flowerScene"),smallCard=document.getElementById("smallCard"),mainCard=document.getElementById("mainCard"),replayBtn=document.getElementById("replayBtn");
+smallCard.onclick=()=>{
+ smallCard.classList.add("opened");
+ setTimeout(()=>{flowerScene.style.opacity="0";
+   setTimeout(()=>{flowerScene.style.display="none";mainCard.style.display="block";
+     setTimeout(()=>mainCard.classList.add("show"),50);
+     document.getElementById("player").play().catch(()=>{});
+   },1000);
+ },1000);
+};
+replayBtn.onclick=()=>{mainCard.classList.remove("show");setTimeout(()=>{mainCard.style.display="none";flowerScene.style.display="flex";setTimeout(()=>flowerScene.style.opacity="1",50);},450);};
+
+/* 💥 Nổ tim */
+function createExplosion(x,y){for(let i=0;i<6;i++){const h=document.createElement("div");h.textContent=Math.random()<.5?"💖":"🌸";h.style.position="absolute";h.style.left=x+"px";h.style.top=y+"px";h.style.fontSize=Math.random()*10+16+"px";h.style.transition="all 1s ease-out";document.body.appendChild(h);setTimeout(()=>{h.style.transform=`translate(${(Math.random()-.5)*220}px,${(Math.random()-.5)*220}px)`;h.style.opacity="0";},10);setTimeout(()=>h.remove(),1000);}}
+/* 💌 Quà rơi */
+function createFallingGift(){const img=document.createElement("img");img.src=["./assets/letters.png","./assets/q3.png","./assets/h1.png"][Math.floor(Math.random()*3)];img.className="falling-letter";img.style.left=Math.random()*(window.innerWidth-50)+"px";img.onclick=e=>{createExplosion(e.pageX,e.pageY);openGallery(galIndex);};document.body.appendChild(img);setTimeout(()=>img.remove(),8000);}
+setInterval(createFallingGift,1200);
+</script>
+</body>
+</html>
